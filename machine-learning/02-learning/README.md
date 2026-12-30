@@ -30,6 +30,8 @@
 
     - Basically to minimize the MSE.
 
+    - Gradient tells how quickly the loss changes when we change the parameters.
+
 ## 5. Learning rate (α)
 
     - It is the rate at which the parameters are updated.
@@ -43,3 +45,4 @@
     - Too small: learning can be very slow.
     - Too large: training can become unstable.
     - Suitable learning rate: helps the model converge efficiently.
+    - Learning rate controls how far to move.
