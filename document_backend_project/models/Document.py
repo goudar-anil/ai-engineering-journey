@@ -29,4 +29,7 @@ class Document(BaseModel):
         if value.strip().lower() not in ['pdf', 'docx']:
             raise ValueError('Invalid document format')
         return value.strip().lower()
-    
+
+
+class DocumentProcessingRequestBody(BaseModel):
+    documents: list[Document] = Field(min_length=1)
