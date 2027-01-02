@@ -122,3 +122,42 @@ rate.
     - Everything from input token IDs through embedding lookup, weight operations and loss calculation is the forward pass.
 
     Embedding lookup → Forward pass → Loss → Backpropagation → Gradient calculation → Parameter updates.
+
+## Gradient Accumulation
+
+    - suppose a token is repeated, we have the same embeddings
+    - the embeddings will be same and the gradient is calculated for each repeatation is accumulated into one
+
+## Batch
+
+    - During training, all training data set cannot be passed at once.
+    - Ex: 1000 training dataset, divided into Batches of size 100, so 10 batches.
+    - we use batch gradient during backpropagation
+
+## Epoch
+
+    - It means the model has processed the entire training dataset once.
+    - For above exmaple, it will be 10 batches are required for a epoch.
+    - We can have more epochs while training.
+
+
+    Suppose:
+
+    - Training examples = 600
+    - Batch size = 100
+    - Epochs = 3
+
+    -> Total batches = 6
+    -> to complete all trainings we need to run batches that completes one epoch, 6 batches per epoch
+    -> we have 3 epochs, and an each epoch we have 6 updates and for 3, it is 18
+
+
+    One important distinction to remember:
+
+    - Batch: A group of training examples.
+    - Epoch: One complete pass through the training dataset.
+    - Optimizer update: One adjustment of model parameters using calculated gradients.
+
+## Training Objective
+
+    A training objective defines what the model should learn from the training data.
